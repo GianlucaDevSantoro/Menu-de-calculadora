@@ -1,0 +1,308 @@
+:root {
+    --cor-fundo: #0a1a2f;
+    --cor-texto: #ffffff;
+    --cor-primaria: #1c3f7f;
+    --cor-link: #a1c4ff;
+    --cor-borda-texto: #000;
+    --cor-borda-imagem: #ffffff;
+    --cor-fundo-card: #172a45;
+}
+
+body.light-mode {
+    --cor-fundo: #f4f4f9;
+    --cor-texto: #333333;
+    --cor-primaria: #1c3f7f;
+    --cor-link: #0056b3;
+    --cor-borda-texto: #dddddd;
+    --cor-borda-imagem: #333333;
+    --cor-fundo-card: #ffffff;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    font-family: Arial, sans-serif;
+    color: var(--cor-texto);
+    font-weight: bold;
+    margin: 0;
+    padding: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Estilos para a barra de navegação que se oculta */
+.site-top-bar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: top 0.4s ease-in-out;
+    /* Garante que a barra tenha um fundo e não seja transparente ao fazer scroll */
+    background-color: var(--cor-fundo);
+}
+
+.site-top-bar--hidden {
+    top: -200px; /* Valor maior que a altura da barra para garantir que se oculte completamente */
+}
+
+header {
+    position: relative;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--cor-primaria);
+    padding-bottom: 0.625rem;
+    text-shadow:
+        -1px -1px 0 var(--cor-borda-texto),
+         1px -1px 0 var(--cor-borda-texto),
+        -1px  1px 0 var(--cor-borda-texto),
+         1px  1px 0 var(--cor-borda-texto);
+}
+
+#theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: none;
+    border: 2px solid var(--cor-link);
+    color: var(--cor-link);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+#theme-toggle:hover {
+    color: var(--cor-texto);
+    border-color: var(--cor-texto);
+    transform: scale(1.1) rotate(15deg);
+}
+
+.main-nav {
+    margin-bottom: 2rem;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.main-nav a:hover {
+    background-color: #2a5ebb;
+    transform: translateY(-2px);
+}
+
+.main-nav a.active {
+    background-color: var(--cor-link);
+    color: var(--cor-fundo);
+}
+
+main {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+h2 {
+    color: var(--cor-primaria);
+    margin-bottom: 0.625rem;
+}
+
+p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+ul {
+    list-style-type: square;
+    padding-left: 1.25rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+.imagem img {
+    display: block;
+    margin: 0 auto 1.5rem auto;
+    border-radius: 50%;
+    width: 9.375rem;
+    height: 9.375rem;
+    object-fit: cover;
+    border: 4px solid var(--cor-borda-imagem);
+}
+
+.projetos h2 {
+    text-align: center;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card {
+    background-color: var(--cor-fundo-card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Propriedades para a animação de entrada */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: card-fade-in 0.5s ease-out forwards;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Adiciona um atraso para cada card para um efeito escalonado */
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    color: var(--cor-primaria);
+    margin-top: 0;
+}
+
+.card-links {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.card-links a {
+    color: var(--cor-link);
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-links a:hover {
+    color: var(--cor-texto);
+    text-decoration: underline;
+}
+
+.contato p a {
+    color: var(--cor-link);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--cor-link);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.contato p a:hover {
+    color: var(--cor-texto);
+    border-bottom-color: var(--cor-texto);
+}
+
+.contato p a i {
+    font-size: 1.2rem;
+}
+
+.curriculo a {
+    color: var(--cor-link);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--cor-link);
+}
+
+.curriculo a:hover {
+    color: var(--cor-texto);
+    border-bottom: 1px solid var(--cor-texto);
+}
+
+/* Definição da animação para os cards */
+@keyframes card-fade-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: 2rem;
+    }
+
+    main {
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .card-links a {
+        transition: color 0.3s ease;
+    }
+    .card-links a:hover {
+        text-decoration: none;
+    }
+}
